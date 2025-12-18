@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Legado de la Porcada - Luxury Eco Resort</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --dark-gold: #B8941F;
+            --black: #000000;
+            --dark-gray: #111111;
+            --text-gray: #CCCCCC;
+            --white: #FFFFFF;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--black);
+            color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            border-bottom: 1px solid var(--gold);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 15px 0;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .logo { height: 50px; }
+        
+        .language-toggle {
+            background-color: var(--gold);
+            color: var(--black);
+            border: none;
+            padding: 8px 18px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .language-toggle:hover { background-color: var(--white); }
+        
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('images/foto_hero.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 4rem;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 10px;
+        }
+        
+        .hero p { font-size: 1.5rem; margin-bottom: 30px; font-weight: 300; }
+
+        .cta-button {
+            padding: 15px 40px;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+            background: transparent;
+        }
+
+        .cta-button:hover {
+            background: var(--gold);
+            color: var(--black);
+        }
+        
+        /* Sections */
+        .section { padding: 100px 0; border-bottom: 1px solid #222; }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            color: var(--gold);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 60px;
+            color: var(--text-gray);
+        }
+        
+        /* Grid de Volumetría */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .card {
+            background-color: var(--dark-gray);
+            border: 1px solid #333;
+            padding: 30px;
+            transition: 0.4s;
+        }
+        
+        .card:hover { border-color: var(--gold); transform: translateY(-10px); }
+        
+        .card h3 {
+            color: var(--gold);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            border-bottom: 1px solid #333;
+            padding-bottom: 10px;
+        }
+        
+        .card ul {
+            list-style: none;
+            color: var(--text-gray);
+        }
+        
+        .card ul li {
+            margin-bottom: 12px;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .card ul li::before {
+            content: "•";
+            color: var(--gold);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        /* Footer */
+        footer {
+            padding: 60px 0;
+            background: #050505;
+            text-align: center;
+            border-top: 1px solid var(--gold);
+        }
+
+        .footer-logo { height: 70px; margin-bottom: 30px; }
+        
+        .social-links a {
+            color: var(--gold);
+            font-size: 1.5rem;
+            margin: 0 15px;
+            transition: 0.3s;
+        }
+
+        .social-links a:hover { color: var(--white); }
+
+        .fade-in { opacity: 0; transform: translateY(30px); transition: 1s all ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-container">
+                    <img src="images/legado.png" alt="Legado" class="logo">
+                    <img src="images/takyma.png" alt="Takyma" class="logo">
+                </div>
+                <button class="language-toggle" id="langBtn">EN</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1 data-es="El Legado de la Porcada" data-en="The Legacy of Porcada">El Legado de la Porcada</h1>
+        <p data-es="Luxury Eco Resort & Investment" data-en="Luxury Eco Resort & Investment">Luxury Eco Resort & Investment</p>
+        <a href="#villas" class="cta-button" data-es="EXPLORAR DESARROLLO" data-en="EXPLORE DEVELOPMENT">EXPLORAR DESARROLLO</a>
+    </section>
+
+    <section class="section" id="villas">
+        <div class="container">
+            <h2 class="section-title" data-es="Villas de Playa" data-en="Beach Villas">Villas de Playa</h2>
+            <p class="section-subtitle" data-es="Diseño en 'V' que abraza el océano, fusionando privacidad con el entorno natural." data-en="'V' shaped design embracing the ocean, merging privacy with the natural environment.">Diseño en "V" que abraza el océano, fusionando privacidad con el entorno natural.</p>
+            
+            <div class="grid">
+                <div class="card fade-in">
+                    <h3 data-es="Planta Baja (Social)" data-en="Ground Floor (Social)">Planta Baja (Social)</h3>
+                    <ul data-es="<li>Área social: 130-140 m²</li><li>Salón/Comedor (60 m²) con techos de doble altura</li><li>Cocina abierta con isla de piedra natural</li><li>Ventanales de triple vía con apertura total</li>" 
+                        data-en="<li>Social area: 130-140 m²</li><li>Living/Dining (60 m²) with double-height ceilings</li><li>Open kitchen with natural stone island</li><li>Triple-track floor-to-ceiling windows</li>">
+                        <li>Área social: 130-140 m²</li>
+                        <li>Salón/Comedor (60 m²) con techos de doble altura</li>
+                        <li>Cocina abierta con isla de piedra natural</li>
+                        <li>Ventanales de triple vía con apertura total</li>
+                    </ul>
+                </div>
+                <div class="card fade-in">
+                    <h3 data-es="Segunda Planta (Privada)" data-en="Second Floor (Private)">Segunda Planta (Privada)</h3>
+                    <ul data-es="<li>Área privada: 110-120 m²</li><li>Master Suite (40 m²) con balcón privado</li><li>Bañera exenta con vistas panorámicas</li><li>Dos dormitorios secundarios con baño en-suite</li>" 
+                        data-en="<li>Private area: 110-120 m²</li><li>Master Suite (40 m²) with private balcony</li><li>Freestanding tub with panoramic views</li><li>Two secondary bedrooms with en-suite baths</li>">
+                        <li>Área privada: 110-120 m²</li>
+                        <li>Master Suite (40 m²) con balcón privado</li>
+                        <li>Bañera exenta con vistas panorámicas</li>
+                        <li>Dos dormitorios secundarios con baño en-suite</li>
+                    </ul>
+                </div>
+                <div class="card fade-in">
+                    <h3 data-es="Exteriores y Lujo" data-en="Outdoors & Luxury">Exteriores y Lujo</h3>
+                    <ul data-es="<li>Terraza cubierta de 50 m²</li><li>Piscina infinita de borde cero</li><li>Jardines tropicales autóctonos</li><li>Sistemas de recolección de agua pluvial</li>" 
+                        data-en="<li>50 m² covered terrace</li><li>Zero-edge infinity pool</li><li>Indigenous tropical gardens</li><li>Rainwater harvesting systems</li>">
+                        <li>Terraza cubierta de 50 m²</li>
+                        <li>Piscina infinita de borde cero</li>
+                        <li>Jardines tropicales autóctonos</li>
+                        <li>Sistemas de recolección de agua pluvial</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="overwater">
+        <div class="container">
+            <h2 class="section-title" data-es="Cabañas sobre el Mar" data-en="Overwater Cabins">Cabañas sobre el Mar</h2>
+            <p class="section-subtitle" data-es="Un santuario horizontal de 200 m² flotando sobre las aguas turquesas del Pacífico." data-en="A 200 m² horizontal sanctuary floating over the turquoise waters of the Pacific.">Un santuario horizontal de 200 m² flotando sobre las aguas turquesas del Pacífico.</p>
+            
+            <div class="grid">
+                <div class="card fade-in">
+                    <h3 data-es="Estructura Volumétrica" data-en="Volumetric Structure">Estructura Volumétrica</h3>
+                    <ul data-es="<li>Plataforma de madera tratada (25m x 8m)</li><li>Pilares robustos anclados al lecho marino</li><li>Techo a dos aguas con amplios voladizos</li><li>Diseño para ventilación cruzada natural</li>" 
+                        data-en="<li>Treated wood platform (25m x 8m)</li><li>Robust pillars anchored to the seabed</li><li>Gabled roof with wide overhangs</li><li>Designed for natural cross-ventilation</li>">
+                        <li>Plataforma de madera tratada (25m x 8m)</li>
+                        <li>Pilares robustos anclados al lecho marino</li>
+                        <li>Techo a dos aguas con amplios voladizos</li>
+                        <li>Diseño para ventilación cruzada natural</li>
+                    </ul>
+                </div>
+                <div class="card fade-in">
+                    <h3 data-es="Distribución Interior" data-en="Internal Layout">Distribución Interior</h3>
+                    <ul data-es="<li>Salón social de 80 m² con suelos de cristal</li><li>Suite principal de 45 m² frente al mar</li><li>Cocina de alta gama integrada</li><li>Habitación de invitados con acceso independiente</li>" 
+                        data-en="<li>80 m² social lounge with glass floors</li><li>45 m² oceanfront master suite</li><li>Integrated high-end kitchen</li><li>Guest room with independent access</li>">
+                        <li>Salón social de 80 m² con suelos de cristal</li>
+                        <li>Suite principal de 45 m² frente al mar</li>
+                        <li>Cocina de alta gama integrada</li>
+                        <li>Habitación de invitados con acceso independiente</li>
+                    </ul>
+                </div>
+                <div class="card fade-in">
+                    <h3 data-es="Experiencia Inmersiva" data-en="Immersive Experience">Experiencia Inmersiva</h3>
+                    <ul data-es="<li>Terraza principal de 80 m²</li><li>Piscina privada sobre el océano</li><li>Escaleras de acceso directo para snorkel</li><li>Tratamiento ecológico de aguas residuales</li>" 
+                        data-en="<li>80 m² main terrace</li><li>Private pool over the ocean</li><li>Direct access stairs for snorkeling</li><li>Eco-friendly wastewater treatment</li>">
+                        <li>Terraza principal de 80 m²</li>
+                        <li>Piscina privada sobre el océano</li>
+                        <li>Escaleras de acceso directo para snorkel</li>
+                        <li>Tratamiento ecológico de aguas residuales</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="hotel">
+        <div class="container">
+            <h2 class="section-title" data-es="Hotel Boutique (60 Suites)" data-en="Boutique Hotel (60 Suites)">Hotel Boutique (60 Suites)</h2>
+            <p class="section-subtitle" data-es="El corazón del resort: una volumetría de 3 niveles que fluye hacia una piscina infinita monumental." data-en="The heart of the resort: a 3-level volume flowing towards a monumental infinity pool.">El corazón del resort: una volumetría de 3 niveles que fluye hacia una piscina infinita monumental.</p>
+            
+            <div class="grid">
+                <div class="card fade-in">
+                    <h3 data-es="Planta Baja (Lobby & Social)" data-en="Ground Floor (Lobby & Social)">Planta Baja (Lobby & Social)</h3>
+                    <ul data-es="<li>Lobby de triple altura con fuente volcánica</li><li>Restaurante 'Tierra y Sabor' (450 m²)</li><li>Spa de 400 m² con 8 cabinas de lujo</li><li>Gimnasio diáfano con vistas a la selva</li>" 
+                        data-en="<li>Triple-height lobby with volcanic fountain</li><li>'Tierra y Sabor' Restaurant (450 m²)</li><li>400 m² Spa with 8 luxury rooms</li><li>Open-plan gym with jungle views</li>">
+                        <li>Lobby de triple altura con fuente volcánica</li>
+                        <li>Restaurante 'Tierra y Sabor' (450 m²)</li>
+                        <li>Spa de 400 m² con 8 cabinas de lujo</li>
+                        <li>Gimnasio diáfano con vistas a la selva</li>
+                    </ul>
+                </div>
+                <div class="card fade-in">
+                    <h3 data-es="Suites de Lujo (Plantas 1-3)" data-en="Luxury Suites (Floors 1-3)">Suites de Lujo (Plantas 1-3)</h3>
+                    <ul data-es="<li>60 suites exclusivas (35-45 m²)</li><li>Mobiliario en maderas nobles (Teca/Guanacaste)</li><li>Ventanales de suelo a techo</li><li>Balcones privados con vistas al Pacífico</li>" 
+                        data-en="<li>60 exclusive suites (35-45 m²)</li><li>Fine wood furniture (Teak/Guanacaste)</li><li>Floor-to-ceiling windows</li><li>Private balconies with Pacific views</li>">
+                        <li>60 suites exclusivas (35-45 m²)</li>
+                        <li>Mobiliario en maderas nobles (Teca/Guanacaste)</li>
+                        <li>Ventanales de suelo a techo</li>
+                        <li>Balcones privados con vistas al Pacífico</li>
+                    </ul>
+                </div>
+                <div class="card fade-in">
+                    <h3 data-es="Infraestructura Sostenible" data-en="Sustainable Infrastructure">Infraestructura Sostenible</h3>
+                    <ul data-es="<li>Piscina infinita con wet bar sumergido</li><li>Paneles solares integrados discretamente</li><li>Salones de eventos modulables (250 m²)</li><li>Diseño de flujo intuitivo y logística discreta</li>" 
+                        data-en="<li>Infinity pool with submerged wet bar</li><li>Discreetly integrated solar panels</li><li>Modular event rooms (250 m²)</li><li>Intuitive flow and discreet logistics</li>">
+                        <li>Piscina infinita con wet bar sumergido</li>
+                        <li>Paneles solares integrados discretamente</li>
+                        <li>Salones de eventos modulables (250 m²)</li>
+                        <li>Diseño de flujo intuitivo y logística discreta</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <img src="images/takyma.png" alt="Takyma" class="footer-logo">
+            <div class="social-links">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+            </div>
+            <p style="margin-top: 20px; color: var(--text-gray); font-size: 0.9rem;" 
+               data-es="© 2025 El Legado de la Porcada. Desarrollado por Takyma Investment Pioneer." 
+               data-en="© 2025 The Legacy of Porcada. Developed by Takyma Investment Pioneer.">
+               © 2025 El Legado de la Porcada. Desarrollado por Takyma Investment Pioneer.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Idioma
+            const btn = document.getElementById('langBtn');
+            const trans = document.querySelectorAll('[data-es]');
+            let lang = 'es';
+
+            btn.addEventListener('click', () => {
+                lang = lang === 'es' ? 'en' : 'es';
+                trans.forEach(el => {
+                    el.innerHTML = el.getAttribute(`data-${lang}`);
+                });
+                btn.innerText = lang === 'es' ? 'EN' : 'ES';
+            });
+
+            // Animaciones de scroll
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) entry.target.classList.add('visible');
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
